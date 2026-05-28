@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPulse AI Pro // Ultimate Exam Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap brand-icon"></i>
+                <h1>EduPulse<span class="gradient-text">AI Pro</span></h1>
+                <span class="badge">Exam Suite v3.0</span>
+            </div>
+            <div class="actions-right">
+                <div class="lang-container">
+                    <i class="fa-solid fa-language lang-icon"></i>
+                    <select id="langSelect">
+                        <option value="English">English</option>
+                        <option value="Hinglish" selected>Hinglish (Hindi+English)</option>
+                    </select>
+                </div>
+                <div class="api-key-container">
+                    <i class="fa-solid fa-key key-icon"></i>
+                    <input type="password" id="apiKeyInput" placeholder="Paste Gemini API Key here...">
+                </div>
+                <button id="themeToggle" class="icon-btn" title="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <section class="input-panel card">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="tabAnalyze"><i class="fa-solid fa-chart-line"></i> Paper Analyzer</button>
+                    <button class="tab-btn" data-tab="tabStudy"><i class="fa-solid fa-book-open"></i> Learning Studio</button>
+                    <button class="tab-btn" data-tab="tabCrash"><i class="fa-solid fa-kit-medical"></i> Crash Course</button>
+                </div>
+                
+                <div class="tab-divider"></div>
+
+                <div id="tabAnalyze" class="tab-content">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-file-invoice"></i> Past Papers & Syllabus</h3>
+                        <button id="btnVoiceAnalyze" class="voice-btn" title="Voice Input"><i class="fa-solid fa-microphone"></i></button>
+                    </div>
+                    <p class="panel-subtitle">Paste last 5 years' questions or syllabus to predict trends.</p>
+                    <textarea id="analyzeInput" placeholder="Paste questions papers or specific units here to predict exam weightage and repeating trends..."></textarea>
+                    
+                    <div class="button-grid">
+                        <button id="btnPredictTrends" class="action-btn btn-primary"><i class="fa-solid fa-fire"></i> Predict Trends & Weightage</button>
+                        <button id="btnImportantUnits" class="action-btn btn-secondary"><i class="fa-solid fa-star"></i> Find Important Units</button>
+                    </div>
+                </div>
+
+                <div id="tabStudy" class="tab-content hidden">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-atom"></i> Topic Master Studio</h3>
+                        <button id="btnVoiceStudy" class="voice-btn" title="Voice Input"><i class="fa-solid fa-microphone"></i></button>
+                    </div>
+                    <p class="panel-subtitle">Enter a specific topic name to generate full study resources.</p>
+                    <textarea id="studyInput" placeholder="Enter topic (e.g., 'Sorting Algorithms', 'Photosynthesis', 'Fluid Mechanics')..."></textarea>
+                    
+                    <div class="button-grid-layout">
+                        <button id="btnQuickExplain" class="action-btn btn-lightning"><i class="fa-solid fa-bolt"></i> Quick Explanation</button>
+                        <button id="btnExplain" class="action-btn btn-primary"><i class="fa-solid fa-lightbulb"></i> Notes & Diagram</button>
+                        <button id="btnQuiz" class="action-btn btn-accent"><i class="fa-solid fa-clipboard-question"></i> Generate Quiz</button>
+                        <button id="btnFlashcard" class="action-btn btn-warning"><i class="fa-solid fa-layer-group"></i> Revision Cards</button>
+                        <button id="btnTimetable" class="action-btn btn-info"><i class="fa-solid fa-calendar-days"></i> Study Timetable</button>
+                    </div>
+                </div>
+
+                <div id="tabCrash" class="tab-content hidden">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Last-Minute Exam Saver</h3>
+                    </div>
+                    <p class="panel-subtitle">Kam time me pass hona h? Type syllabus details & remaining days below.</p>
+                    
+                    <div class="crash-meta-inputs">
+                        <div class="input-field">
+                            <label for="crashDays">Days Left Before Exam:</label>
+                            <input type="number" id="crashDays" value="3" min="1" max="30">
+                        </div>
+                    </div>
+                    <textarea id="crashSyllabusInput" placeholder="Enter your chapters list or messy syllabus text here... AI will prioritize the highest scoring content to make you pass easily!"></textarea>
+                    
+                    <button id="btnGenerateCrashCourse" class="action-btn btn-danger"><i class="fa-solid fa-radiation"></i> Generate Pass-Guarantee Strategy</button>
+                </div>
+
+                <div class="history-section">
+                    <div class="history-title-bar">
+                        <h4><i class="fa-solid fa-history"></i> Recent Search History</h4>
+                        <button id="btnClearHistory" class="clear-history-link">Clear All</button>
+                    </div>
+                    <div id="historyLogList" class="history-log-list">
+                        <span class="no-history-text">No previous searches found.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="output-panel card">
+                <div class="panel-header">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <h2>AI Insights Studio Engine</h2>
+                    <div class="output-actions">
+                        <button id="btnCopy" class="export-btn hidden" title="Copy Content"><i class="fa-solid fa-copy"></i> Copy</button>
+                        <button id="btnExport" class="export-btn hidden" title="Download PDF"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                        <button id="btnClear" class="clear-btn" title="Clear Canvas"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+
+                <div id="placeholderState" class="placeholder-state">
+                    <div class="animated-blob"></div>
+                    <i class="fa-solid fa-graduation-cap placeholder-icon"></i>
+                    <h3>Launch Your Academic Analysis</h3>
+                    <p>Select any AI engine on the left. Use the new <strong>Crash Course Planner</strong> for emergency preparation or recall details using the <strong>Search History</strong> tracker.</p>
+                </div>
+
+                <div id="loadingState" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p id="loadingText">Processing variables via Gemini AI Core...</p>
+                </div>
+
+                <div id="outputContent" class="output-content hidden"></div>
+            </section>
+        </main>
+
+        <div id="chatbotContainer" class="chatbot-container minimized">
+            <div id="chatbotHeader" class="chatbot-header">
+                <div class="chat-title">
+                    <i class="fa-solid fa-robot"></i>
+                    <div>
+                        <h4>Smart Doubt Solver</h4>
+                        <span>AI Assistant Online</span>
+                    </div>
+                </div>
+                <button id="toggleChat"><i class="fa-solid fa-chevron-up"></i></button>
+            </div>
+            <div id="chatBody" class="chat-body">
+                <div class="chat-logs" id="chatLogs">
+                    <div class="msg bot">Hello! Stuck on a tough exam problem? Ask me anything instantly!</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Type your doubt here...">
+                    <button id="btnSendChat"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
